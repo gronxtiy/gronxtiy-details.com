@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gronxtiy — One Platform. Every Opportunity.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg-soft:#0d1830;
+      --surface:rgba(255,255,255,0.08);
+      --surface-2:rgba(255,255,255,0.04);
+      --border:rgba(255,255,255,0.14);
+      --text:#f8fbff;
+      --muted:#b7c2d9;
+      --muted-2:#91a0bf;
+      --primary:#7c3aed;
+      --primary-2:#4f46e5;
+      --cyan:#06b6d4;
+      --blue:#3b82f6;
+      --pink:#ec4899;
+      --green:#10b981;
+      --amber:#f59e0b;
+      --shadow:0 18px 60px rgba(6, 11, 25, 0.35);
+      --radius-xl:28px;
+      --radius-lg:20px;
+      --radius-md:16px;
+      --radius-sm:12px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,58,237,0.28), transparent 35%),
+        radial-gradient(circle at top right, rgba(6,182,212,0.22), transparent 30%),
+        radial-gradient(circle at 20% 80%, rgba(236,72,153,0.14), transparent 28%),
+        linear-gradient(160deg, #050816 0%, #081120 28%, #0a1630 62%, #091423 100%);
+      overflow-x:hidden;
+      min-height:100vh;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:radial-gradient(circle at center, black 34%, transparent 88%);
+      opacity:.35;
+      z-index:0;
+    }
+
+
+
+
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+
+    .container{width:min(var(--max), calc(100% - 32px));margin:0 auto;position:relative;z-index:1}
+    .section{padding:92px 0}
+    .section-head{max-width:700px;margin-bottom:42px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 16px;border-radius:999px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(255,255,255,0.06);
+      color:#d8e2ff;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+      backdrop-filter:blur(14px);
+    }
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--green),#34d399);box-shadow:0 0 14px rgba(16,185,129,.7)}
+    .section-head h2,.hero-copy h1,.cta-box h2{font-family:'Syne',sans-serif;letter-spacing:-0.04em;line-height:.98}
+    .section-head h2{font-size:clamp(2rem,4vw,3.7rem);margin:18px 0 14px}
+    .section-head p{font-size:1rem;line-height:1.75;color:var(--muted);max-width:640px}
+    .gradient-text{background:linear-gradient(135deg,#c4b5fd 0%, #67e8f9 45%, #f9a8d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+
+
+
+
+
+
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+
+
+
+    /* Header */
+    .site-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px; /* ✅ increased height */
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+
+  background: rgba(5,5,15,0.7);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* container inside header */
+.nav-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* logo */
+.brand{
+  font-family: 'Clash Display', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+
+}
+
+.brand span{
+  background: linear-gradient(135deg,#8b5cf6,#22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* nav links */
+.nav-links{
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* link style */
+.nav-links a{
+  font-size: 14px;
+  color: #cbd5f5;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover{
+  color: white;
+}
+
+/* CTA button */
+.nav-links .btn{
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#7c3aed,#06b6d4);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(124,58,237,0.4);
+  transition: 0.3s;
+}
+
+.nav-links .btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(124,58,237,0.6);
+}
+
+/* menu button (mobile) */
+.menu-toggle{
+  display: none;
+  font-size: 18px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+
+    .nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .nav-links a{
+      color:var(--muted);padding:10px 14px;border-radius:999px;transition:.25s ease;
+      font-size:.95rem;font-weight:600;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,0.07);color:var(--text)}
+    .btn,.btn-outline{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:48px;padding:0 20px;border-radius:14px;font-weight:700;transition:.25s ease;
+    }
+    .btn{
+      color:#fff;
+      background:linear-gradient(135deg,var(--primary),var(--blue));
+      box-shadow:0 12px 30px rgba(79,70,229,.35);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-outline{
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+    }
+    .btn-outline:hover{background:rgba(255,255,255,.09)}
+
+    /* Hero */
+    .hero{padding:84px 0 48px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .hero-copy h1{font-size:clamp(2.8rem,8vw,5.8rem);margin:20px 0 18px}
+    .hero-copy p{font-size:1.08rem;line-height:1.8;color:var(--muted);max-width:650px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+    .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    .tag{
+      padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);color:#e4ebff;font-size:.92rem;font-weight:600;
+    }
+    .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+    .stat-card{padding:20px;border-radius:18px;text-align:center}
+    .stat-card strong{display:block;font-family:'Syne',sans-serif;font-size:2rem;margin-bottom:6px}
+    .stat-card span{font-size:.9rem;color:var(--muted)}
+
+    .hero-panel{padding:24px;border-radius:30px;position:relative;overflow:hidden}
+    .hero-panel::before{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at top right, rgba(103,232,249,.18), transparent 28%),
+                 radial-gradient(circle at bottom left, rgba(124,58,237,.2), transparent 30%);
+      pointer-events:none;
+    }
+    .panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;position:relative}
+    .pill{padding:8px 12px;border-radius:999px;font-size:.82rem;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#dbe6ff}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+    .mini-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+    .mini-card h4{font-size:1rem;margin-bottom:8px}
+    .mini-card p{color:var(--muted);font-size:.92rem;line-height:1.6}
+    .score-box{grid-column:1/-1;display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center}
+    .score-ring{
+      width:128px;height:128px;border-radius:50%;display:grid;place-items:center;margin:auto;
+      background:conic-gradient(var(--cyan) 0 72%, rgba(255,255,255,.12) 72% 100%);
+      position:relative;
+    }
+    .score-ring::after{content:"";position:absolute;inset:12px;background:#0a1427;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+    .score-ring span{position:relative;z-index:1;font-family:'Syne',sans-serif;font-size:2rem}
+    .progress-list{display:flex;flex-direction:column;gap:12px}
+    .progress-row small{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:6px}
+    .bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+    .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--cyan))}
+
+    /* Common cards */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{padding:26px;border-radius:24px;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left, rgba(255,255,255,.08), transparent 35%);pointer-events:none}
+    .card-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px;background:linear-gradient(135deg, rgba(124,58,237,.28), rgba(6,182,212,.18));border:1px solid rgba(255,255,255,.12)}
+    .card h3{font-size:1.28rem;margin-bottom:12px}
+    .card p{color:var(--muted);line-height:1.72;font-size:.98rem}
+
+    .feature-list{display:grid;gap:12px;margin-top:18px}
+    .feature-item{display:flex;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .feature-item div strong{display:block;font-size:.95rem;margin-bottom:4px}
+    .feature-item div span{font-size:.84rem;color:var(--muted)}
+    .feature-item b{font-size:.95rem;color:#86efac;white-space:nowrap}
+
+    /* Timeline */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{padding:24px;border-radius:22px;position:relative}
+    .step-number{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--cyan));font-weight:800;margin-bottom:16px}
+    .step h3{font-size:1.12rem;margin-bottom:10px}
+    .step p{color:var(--muted);line-height:1.7;font-size:.95rem}
+
+    /* Compare */
+    .compare-box{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .compare-panel{padding:30px;border-radius:28px}
+    .compare-panel h3{font-size:1.6rem;margin-bottom:20px}
+    .compare-panel ul{list-style:none;display:grid;gap:12px}
+    .compare-panel li{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);line-height:1.65;color:var(--muted)}
+    .compare-panel li strong{display:block;color:var(--text);margin-bottom:4px}
+
+    /* Showcase */
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+    .stack{display:grid;gap:14px}
+    .point{display:flex;gap:14px;padding:18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .point .badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(124,58,237,.28), rgba(6,182,212,.22));font-size:1.2rem;flex-shrink:0}
+    .point h4{margin-bottom:6px}
+    .point p{color:var(--muted);font-size:.94rem;line-height:1.65}
+
+    .mockup{padding:20px;border-radius:26px}
+    .mockup-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .window-dots{display:flex;gap:8px}
+    .window-dots i{width:10px;height:10px;border-radius:50%;display:block}
+    .window-dots i:nth-child(1){background:#fb7185}
+    .window-dots i:nth-child(2){background:#fbbf24}
+    .window-dots i:nth-child(3){background:#34d399}
+    .mockup-url{flex:1;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--muted);font-size:.85rem;border:1px solid rgba(255,255,255,.08)}
+    .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+    .metric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .metric strong{display:block;font-size:1.45rem;font-family:'Syne',sans-serif;margin-bottom:6px}
+    .metric span{font-size:.86rem;color:var(--muted)}
+    .course-list,.candidate-list,.logo-grid{display:grid;gap:10px}
+    .row-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+    .thumb{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(124,58,237,.28), rgba(236,72,153,.2));font-weight:700}
+    .row-item div{flex:1}
+    .row-item div strong{display:block;font-size:.95rem;margin-bottom:4px}
+    .row-item div span{font-size:.83rem;color:var(--muted)}
+    .row-item b{font-size:.92rem;color:#86efac}
+
+    /* Metrics */
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .stats-grid .card{text-align:center}
+    .stats-grid strong{display:block;font-size:2.2rem;font-family:'Syne',sans-serif;margin-bottom:8px}
+    .stats-grid p{font-size:.92rem}
+
+    /* Testimonials */
+    .testimonial-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+    .quote{padding:26px;border-radius:24px}
+    .quote p{font-size:1rem;line-height:1.85;color:#eef3ff}
+    .quote footer{margin-top:18px;color:var(--muted);font-size:.92rem}
+    .quote.large p{font-size:1.05rem}
+
+    /* CTA */
+    .cta-box{padding:48px;border-radius:32px;text-align:center;position:relative;overflow:hidden}
+    .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top center, rgba(124,58,237,.3), transparent 35%), radial-gradient(circle at bottom center, rgba(6,182,212,.18), transparent 30%);pointer-events:none}
+    .cta-box h2{font-size:clamp(2.3rem,5vw,4.6rem);margin:18px 0 12px;position:relative}
+    .cta-box p{position:relative;color:var(--muted);max-width:720px;margin:0 auto 26px;line-height:1.8}
+    .cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;position:relative}
+
+    /* Footer */
+    .site-footer{padding:34px 0 56px}
+    .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:24px;padding:28px;border-radius:28px}
+    .footer-brand p{color:var(--muted);line-height:1.75;margin-top:12px;max-width:300px}
+    .footer-col h4{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:#c7d2fe;margin-bottom:12px}
+    .footer-col a{display:block;color:var(--muted);padding:6px 0}
+    .footer-col a:hover{color:var(--text)}
+    .footer-bottom{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:20px;color:var(--muted);font-size:.92rem}
+
+    /* Mobile */
+    @media (max-width: 1100px){
+      .hero-grid,.showcase,.grid-2,.compare-box,.testimonial-grid,.footer-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .steps,.stats-grid,.hero-stats{grid-template-columns:repeat(2,1fr)}
+      .score-box{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 760px){
+      .container{width:min(var(--max), calc(100% - 20px))}
+      .section{padding:72px 0}
+      .site-header{position:sticky}
+      .menu-toggle{display:inline-flex}
+      .nav-links{
+        position:absolute;left:10px;right:10px;top:100%;margin-top:10px;
+        flex-direction:column;align-items:stretch;padding:12px;border-radius:20px;
+        background:rgba(6,10,24,.95);border:1px solid rgba(255,255,255,.1);
+        box-shadow:var(--shadow);display:none;
+      }
+      .nav-links.open{display:flex}
+      .nav-links a,.nav-links .btn{width:100%;text-align:center;justify-content:center}
+      .hero{padding-top:56px}
+      .hero-actions,.cta-actions{flex-direction:column}
+      .hero-actions a,.cta-actions a{width:100%}
+      .hero-stats,.grid-3,.steps,.stats-grid,.metric-row{grid-template-columns:1fr}
+      .mini-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;align-items:flex-start}
+      .section-head h2{font-size:2.2rem}
+      .card,.quote,.compare-panel,.cta-box,.mockup,.hero-panel{padding:20px}
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#hero" class="brand">Gron<span>xtiy</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰ Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#platform">Platform</a>
+        <a href="#students">Students</a>
+        <a href="#recruiters">Recruiters</a>
+        <a href="#creator">Educators</a>
+        <a href="#contact">Contact</a>
+        <a href="#waitlist" class="btn">Get Early Access</a>
+      </nav>
+    </div>
+  </header>
+
+
+
+
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> The all-in-one career ecosystem for Gen Z</div>
+          <h1>One platform. <span class="gradient-text">Every opportunity.</span></h1>
+          <p>
+            Gronxtiy brings jobs, career reels, upskilling, course selling, and AI matching into one clean platform.
+            It is designed to be easy to explore, easy to understand, and strong on every screen.
+          </p>
+
+          <div class="hero-tags">
+            <span class="tag">🎯 Apply Jobs</span>
+            <span class="tag">🎬 Career Reels</span>
+            <span class="tag">📚 Take Courses</span>
+            <span class="tag">💰 Sell Courses</span>
+            <span class="tag">🤖 AI Matching</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#waitlist" class="btn">Join as a Student</a>
+            <a href="#recruiters" class="btn-outline">For Recruiters</a>
+            <a href="#creator" class="btn-outline">Sell a Course</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card glass"><strong>0%</strong><span>Unnecessary screening calls</span></div>
+            <div class="stat-card glass"><strong>AI</strong><span>Live profile ranking</span></div>
+            <div class="stat-card glass"><strong>4-in-1</strong><span>Unified growth platform</span></div>
+            <div class="stat-card glass"><strong>100%</strong><span>Skill-first hiring focus</span></div>
+          </div>
+        </div>
+
+    
+        <div class="hero-panel glass">
+                
+
+          <div class="panel-top">
+            <h3>Launch Preview</h3>
+            <span class="pill">Responsive UI</span>
+          </div>
+          <div class="mini-grid">
+            <article class="mini-card">
+              <h4>Smart Job Discovery</h4>
+              <p>Find roles faster with a clean, card-based layout, quick actions, and better readability.</p>
+            </article>
+            <article class="mini-card">
+              <h4>Creator Earnings</h4>
+              <p>Educators can publish courses with a polished dashboard and simple revenue tracking.</p>
+            </article>
+            <article class="mini-card score-box">
+              <div class="score-ring"><span>97</span></div>
+              <div class="progress-list">
+                <div class="progress-row"><small><span>Technical Skills</span><span>94%</span></small><div class="bar"><i style="width:94%"></i></div></div>
+                <div class="progress-row"><small><span>Courses Completed</span><span>88%</span></small><div class="bar"><i style="width:88%"></i></div></div>
+                <div class="progress-row"><small><span>Projects</span><span>82%</span></small><div class="bar"><i style="width:82%"></i></div></div>
+                <div class="progress-row"><small><span>Communication</span><span>79%</span></small><div class="bar"><i style="width:79%"></i></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="platform">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Platform overview</div>
+          <h2>Clean structure. <span class="gradient-text">Better understanding.</span></h2>
+          <p>
+            I reorganized the front section into clear blocks so visitors can quickly understand what Gronxtiy does,
+            who it is for, and why it is different.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card glass">
+            <div class="card-icon">🎯</div>
+            <h3>Apply to Jobs</h3>
+            <p>One-click applications, role-based matching, and a cleaner information layout that highlights salary, fit score, and profile relevance.</p>
+            <div class="feature-list">
+              <div class="feature-item"><div><strong>Frontend Developer</strong><span>Bangalore · ₹12–18 LPA</span></div><b>94% match</b></div>
+              <div class="feature-item"><div><strong>ML Engineer</strong><span>Remote · ₹20–28 LPA</span></div><b>97% match</b></div>
+            </div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-icon">🎬</div>
+            <h3>Career Reels</h3>
+            <p>Mobile-friendly learning cards and simple video discovery make the reel experience feel modern and light without confusing the user.</p>
+            <div class="feature-list">
+              <div class="feature-item"><div><strong>DSA in 60 Seconds</strong><span>Quick concept reel</span></div><b>+Skill score</b></div>
+              <div class="feature-item"><div><strong>Interview Tips</strong><span>Bite-sized learning</span></div><b>Save & watch</b></div>
+            </div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-icon">📚</div>
+            <h3>Take & Sell Courses</h3>
+            <p>A more polished course block helps both learners and educators understand the product flow instantly.</p>
+            <div class="feature-list">
+              <div class="feature-item"><div><strong>React Mastery</strong><span>Structured skill path</span></div><b>Top course</b></div>
+              <div class="feature-item"><div><strong>ML Fundamentals</strong><span>Beginner friendly</span></div><b>New launch</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="students">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Student journey</div>
+          <h2>From profile to placement in <span class="gradient-text">four simple steps.</span></h2>
+          <p>
+            The user flow is now easier to scan, so visitors immediately understand how the product works.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step glass">
+            <div class="step-number">1</div>
+            <h3>Build your profile</h3>
+            <p>Add skills, projects, goals, and your intro video to create a stronger career identity.</p>
+          </article>
+          <article class="step glass">
+            <div class="step-number">2</div>
+            <h3>Learn and improve</h3>
+            <p>Watch career reels, complete courses, and improve your AI-based match score continuously.</p>
+          </article>
+          <article class="step glass">
+            <div class="step-number">3</div>
+            <h3>Get ranked by AI</h3>
+            <p>The matching engine compares your profile against jobs and surfaces the best-fit opportunities.</p>
+          </article>
+          <article class="step glass">
+            <div class="step-number">4</div>
+            <h3>Get hired faster</h3>
+            <p>Recruiters review your profile, check the reel, and move directly to interview or shortlist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Why this feels different</div>
+          <h2>Old hiring vs <span class="gradient-text">the Gronxtiy way.</span></h2>
+        </div>
+
+        <div class="compare-box">
+          <div class="compare-panel glass">
+            <h3>Old way</h3>
+            <ul>
+              <li><strong>Keyword resume filtering</strong>Qualified people get rejected before anyone actually reviews them.</li>
+              <li><strong>Too many calls</strong>Time goes into repetitive screening instead of actual hiring decisions.</li>
+              <li><strong>Low transparency</strong>Candidates never know where they stand or why they were rejected.</li>
+              <li><strong>Slow shortlisting</strong>Manual work stretches the hiring cycle for everyone.</li>
+            </ul>
+          </div>
+
+          <div class="compare-panel glass">
+            <h3>The Gronxtiy way</h3>
+            <ul>
+              <li><strong>AI score with skill signals</strong>Ranking is based on performance, profile strength, and learning progress.</li>
+              <li><strong>Intro reel first</strong>Recruiters can understand candidates faster with a short video preview.</li>
+              <li><strong>Live rank visibility</strong>Candidates can understand their job fit in a clear and direct way.</li>
+              <li><strong>Fast decision flow</strong>Shortlisting becomes quicker and more organized for recruiters.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="creator">
+      <div class="container showcase">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow"><span class="dot"></span> For educators</div>
+            <h2>Teach, publish, and <span class="gradient-text">earn in one place.</span></h2>
+            <p>Clear feature grouping helps course creators understand the value quickly.</p>
+          </div>
+
+          <div class="stack">
+            <div class="point"><div class="badge">📤</div><div><h4>Fast course publishing</h4><p>Upload lessons, PDFs, and quizzes with a cleaner content structure.</p></div></div>
+            <div class="point"><div class="badge">💸</div><div><h4>Strong revenue model</h4><p>Show pricing, earnings, and enrollments in a simpler dashboard style.</p></div></div>
+            <div class="point"><div class="badge">📈</div><div><h4>Built-in discovery</h4><p>Your course can appear in search, recommendations, and reel-driven discovery.</p></div></div>
+          </div>
+        </div>
+
+        <div class="mockup glass">
+          <div class="mockup-head">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="mockup-url">gronxtiy.com/creator/dashboard</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric"><strong>₹48.2K</strong><span>This month</span></div>
+            <div class="metric"><strong>1,204</strong><span>Enrollments</span></div>
+            <div class="metric"><strong>4.9★</strong><span>Average rating</span></div>
+          </div>
+          <div class="course-list">
+            <div class="row-item"><div class="thumb">⚛️</div><div><strong>React from Zero to Hero</strong><span>842 enrolled</span></div><b>₹1,499</b></div>
+            <div class="row-item"><div class="thumb">🤖</div><div><strong>ML for Beginners</strong><span>362 enrolled</span></div><b>₹2,199</b></div>
+            <div class="row-item"><div class="thumb">🏗️</div><div><strong>System Design Crash</strong><span>198 enrolled</span></div><b>₹999</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recruiters">
+      <div class="container showcase">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow"><span class="dot"></span> For recruiters</div>
+            <h2>See the best-fit candidate <span class="gradient-text">without the clutter.</span></h2>
+            <p>The recruiter section is now more structured, with easy-to-scan value points and a clearer candidate preview card.</p>
+          </div>
+
+          <div class="stack">
+            <div class="point"><div class="badge">⚡</div><div><h4>Instant ranked shortlist</h4><p>Top candidates surface faster based on matching signals instead of just resume keywords.</p></div></div>
+            <div class="point"><div class="badge">🎬</div><div><h4>Quick reel-based evaluation</h4><p>Understand communication, confidence, and role fit in less time.</p></div></div>
+            <div class="point"><div class="badge">✅</div><div><h4>Skill-first verification</h4><p>Courses, assessments, and activity signals help validate candidate quality.</p></div></div>
+          </div>
+        </div>
+
+        <div class="mockup glass">
+          <div class="mockup-head">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="mockup-url">gronxtiy.com/recruiter/shortlist</div>
+          </div>
+          <div class="candidate-list">
+            <div class="row-item"><div class="thumb">A</div><div><strong>Aryan Sharma</strong><span>Full Stack · Match score 94%</span></div><b>Invite</b></div>
+            <div class="row-item"><div class="thumb">N</div><div><strong>Neha Rao</strong><span>ML Engineer · Match score 89%</span></div><b>Review</b></div>
+            <div class="row-item"><div class="thumb">S</div><div><strong>Sana Khan</strong><span>Frontend Developer · Match score 86%</span></div><b>Shortlist</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> AI engine</div>
+          <h2>Better visuals for <span class="gradient-text">key product proof.</span></h2>
+          <p>This section gives strong proof points in a simple metric layout that reads well on both laptop and mobile.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="card glass"><strong>200+</strong><p>Matching signals across profile, projects, learning, and activity.</p></article>
+          <article class="card glass"><strong>&lt; 2s</strong><p>Fast applicant ranking experience for recruiters and hiring teams.</p></article>
+          <article class="card glass"><strong>0</strong><p>Unnecessary screening calls in the ideal decision flow.</p></article>
+          <article class="card glass"><strong>100%</strong><p>Skill-first product direction focused on clarity and merit.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Social proof</div>
+          <h2>Modern trust section with <span class="gradient-text">clean testimonial blocks.</span></h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="quote glass large">
+            <p>“I came from a smaller college background and needed a place that showed my skills properly. A clearer profile structure and AI fit score made my strengths much easier to present.”</p>
+            <footer>Siddharth Joshi · Backend Engineer</footer>
+          </article>
+          <article class="quote glass">
+            <p>“The recruiter side feels faster and more focused. It is easier to review talent when the layout highlights the right signals.”</p>
+            <footer>Rohan Kapoor · Talent Lead</footer>
+          </article>
+          <article class="quote glass">
+            <p>“The creator experience feels much more polished now. Revenue, enrollments, and course cards are easier to understand.”</p>
+            <footer>Priya Mehta · Educator</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container grid-2">
+        <article class="card glass">
+          <div class="card-icon">🛟</div>
+          <h3>Support Team</h3>
+          <p>Use this block for platform support, technical help, profile issues, or learner questions.</p>
+          <div class="hero-actions" style="margin-top:18px">
+            <a href="mailto:supportteam@gronxtiy.com" class="btn">supportteam@gronxtiy.com</a>
+          </div>
+        </article>
+        <article class="card glass">
+          <div class="card-icon">👔</div>
+          <h3>CEO & Founder</h3>
+          <p>Use this block for partnerships, media inquiries, investors, and business collaborations.</p>
+          <div class="hero-actions" style="margin-top:18px">
+            <a href="mailto:nikhilkota@gronxtiy.com" class="btn-outline">nikhilkota@gronxtiy.com</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="waitlist">
+      <div class="container">
+        <div class="cta-box glass">
+          <div class="eyebrow" style="justify-content:center"><span class="dot"></span> Launching soon</div>
+          <h2>Ready to present Gronxtiy with a <span class="gradient-text">stronger first impression?</span></h2>
+          <p>This redesigned version uses gradient backgrounds, cleaner spacing, stronger hierarchy, and full responsiveness so it looks neat on both mobile and laptop screens.</p>
+          <div class="cta-actions">
+            <a href="#" class="btn">Join as Student</a>
+            <a href="#recruiters" class="btn-outline">Post a Job</a>
+            <a href="#creator" class="btn-outline">Sell a Course</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid glass">
+        <div class="footer-brand">
+          <div class="brand">Gron<span>xtiy</span></div>
+          <p>One platform for skills, hiring, reels, and learning — redesigned with a cleaner structure and a more professional visual system.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Students</h4>
+          <a href="#students">Build Profile</a>
+          <a href="#platform">Browse Jobs</a>
+          <a href="#platform">Career Reels</a>
+        </div>
+        <div class="footer-col">
+          <h4>Educators</h4>
+          <a href="#creator">Upload Course</a>
+          <a href="#creator">Revenue Dashboard</a>
+          <a href="#creator">Discovery Tools</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#contact">Contact</a>
+          <a href="#waitlist">Waitlist</a>
+          <a href="#recruiters">Recruiters</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Gronxtiy. Designed for modern screens and clean presentation.</span>
+        <span>Responsive single-page landing site</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
